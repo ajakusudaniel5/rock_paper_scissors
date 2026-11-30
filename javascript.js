@@ -1,5 +1,4 @@
-let humanScore = 0;
-let computerScore = 0;
+
 
 
 function getComputerChoice() {
@@ -25,28 +24,33 @@ function getHumanChoice() {
 };
 
 
-function playRound(humanChoice,computerChoice) {
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+    function playRound(humanChoice,computerChoice) {
     humanChoice = getHumanChoice();
     computerChoice = getComputerChoice();
 
     console.log(`Human:${humanChoice}  Computer:${computerChoice}`);
     
     if (humanChoice === "rock"  && computerChoice === "paper") {
-        return "You loose!paper beats rock";
+        console.log(`Computer Score: ${computerScore + 1}`);
+        return "You loose! paper beats rock";
+        
     }else if (humanChoice === "scissors" && computerChoice === "rock") {
+        console.log(`Computer Score: ${computerScore + 1}`);
         return "You loose! rock beats scissors";
     }else if (humanChoice === "paper" && computerChoice === "scissors") {
+        console.log(`Computer Score: ${computerScore + 1}`);
         return "You loose! scissors beats paper";
     }else if (humanChoice === computerChoice) {
         return "It is a draw!"
     }else {
-        console.log(`Human Score: ${humanScore++}`);
-        return "You Win!";
-        
-        
+        console.log(`Human Score: ${humanScore + 1}`);
+        return "You Win!";      
     }
  }
-
-
-console.log(playRound());
-
+    return playRound() 
+}
+ console.log(playGame());
+ 
