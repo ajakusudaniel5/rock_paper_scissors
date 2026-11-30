@@ -23,34 +23,64 @@ function getHumanChoice() {
     
 };
 
+let humanScore = 0;
+let computerScore = 0;
+let roundsPlayed = 0;
 
 function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
+    
     function playRound(humanChoice,computerChoice) {
     humanChoice = getHumanChoice();
     computerChoice = getComputerChoice();
-
-    console.log(`Human:${humanChoice}  Computer:${computerChoice}`);
     
     if (humanChoice === "rock"  && computerChoice === "paper") {
-        console.log(`Computer Score: ${computerScore + 1}`);
-        return "You loose! paper beats rock";
-        
+        computerScore++;
+        return "You loose! paper beats rock";  
     }else if (humanChoice === "scissors" && computerChoice === "rock") {
-        console.log(`Computer Score: ${computerScore + 1}`);
+        computerScore++;
         return "You loose! rock beats scissors";
     }else if (humanChoice === "paper" && computerChoice === "scissors") {
-        console.log(`Computer Score: ${computerScore + 1}`);
+        computerScore++;
         return "You loose! scissors beats paper";
-    }else if (humanChoice === computerChoice) {
-        return "It is a draw!"
+    }else if (humanChoice === "paper"  && computerChoice === "rock") {
+        humanScore++;
+        return "You win! Paper beats rock";
+    }else if (humanChoice === "scissors"  && computerChoice === "paper") {
+        humanScore++
+        return "You win! scissors beats paper";
+    }else if (humanChoice === "rock"  && computerChoice === "scissors") {
+        humanScore++
+        return "You win! rock beats scissors"     
     }else {
-        console.log(`Human Score: ${humanScore + 1}`);
-        return "You Win!";      
+        return "It is draw";
     }
  }
-    return playRound() 
+    
+
+
+    let roundResult = playRound();
+    console.log(roundResult);
+    roundsPlayed++;
+
+    if (roundsPlayed === 5) {
+        console.log("GAME END");
+        if (humanScore > computerScore) {
+            console.log("Congratulations! You win the game");    
+        }else if (computerScore > humanScore) {
+            console.log("Sorry! You lose the game");
+        }else {
+            console.log("The game was a tie");  
+        }
+    }
+       
 }
- console.log(playGame());
+
+
+
+playGame();
+playGame();
+playGame();
+playGame();
+playGame();
+
  
